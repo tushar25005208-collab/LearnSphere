@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LearnSphere — Online Learning Platform</title>
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --primary: #2563eb;
+      --secondary: #1e293b;
+      --text: #111827;
+      --muted: #6b7280;
+      --card: #ffffff;
+      --accent: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, sans-serif;
+      background: var(--bg); color: var(--text);
+    }
+    header {
+      background: var(--secondary); color: #fff;
+      padding: 16px; position: sticky; top: 0; z-index: 50;
+    }
+    .nav { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+    .nav a { color: #fff; text-decoration: none; font-weight: 500; }
+    .nav a:hover { color: var(--accent); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: #fff; padding: 80px 16px; text-align: center;
+    }
+    .hero h1 { font-size: 48px; margin: 0 0 16px; }
+    .hero p { font-size: 18px; margin: 0 0 24px; }
+    .btn {
+      background: var(--accent); color: #fff; border: none;
+      padding: 12px 20px; border-radius: 8px; cursor: pointer; font-size: 16px;
+    }
+    .btn:hover { opacity: 0.9; }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 40px 16px; }
+    section { margin: 40px 0; }
+    h2 { font-size: 28px; margin-bottom: 20px; }
+
+    /* Courses */
+    .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .course {
+      background: var(--card); border-radius: 12px; padding: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .course h3 { margin: 0 0 8px; }
+    .course p { color: var(--muted); font-size: 14px; }
+    .course .price { font-weight: 600; margin: 8px 0; }
+    .course button { width: 100%; }
+
+    /* Testimonials */
+    .testimonials { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .testimonial {
+      background: var(--card); border-radius: 12px; padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .testimonial p { font-style: italic; margin: 0 0 12px; }
+    .testimonial .student { font-weight: 600; color: var(--primary); }
+
+    footer {
+      background: var(--secondary); color: #fff; text-align: center;
+      padding: 24px 16px; margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="logo"><strong>LearnSphere</strong></div>
+      <ul>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#enroll">Enroll</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Empower Your Future with LearnSphere</h1>
+    <p>Flexible online courses designed to help you grow skills and achieve your goals.</p>
+    <button class="btn" onclick="document.getElementById('courses').scrollIntoView()">Browse Courses</button>
+  </section>
+
+  <main>
+    <section id="courses">
+      <h2>Course Listings</h2>
+      <div class="courses">
+        <div class="course">
+          <h3>Web Development Bootcamp</h3>
+          <p>Learn HTML, CSS, JavaScript, and build real-world projects.</p>
+          <div class="price">₹4999</div>
+          <button class="btn">Enroll Now</button>
+        </div>
+        <div class="course">
+          <h3>Data Science with Python</h3>
+          <p>Master data analysis, visualization, and machine learning techniques.</p>
+          <div class="price">₹6999</div>
+          <button class="btn">Enroll Now</button>
+        </div>
+        <div class="course">
+          <h3>Digital Marketing Essentials</h3>
+          <p>Grow your brand with SEO, social media, and content strategies.</p>
+          <div class="price">₹3999</div>
+          <button class="btn">Enroll Now</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="enroll">
+      <h2>Enrollment Options</h2>
+      <p>Choose your preferred plan and start learning today:</p>
+      <ul>
+        <li><strong>Single Course:</strong> Pay per course, lifetime access.</li>
+        <li><strong>Monthly Subscription:</strong> ₹999/month for unlimited courses.</li>
+        <li><strong>Annual Subscription:</strong> ₹9999/year with priority support.</li>
+      </ul>
+      <button class="btn">Sign Up</button>
+    </section>
+
+    <section id="testimonials">
+      <h2>Student Testimonials</h2>
+      <div class="testimonials">
+        <div class="testimonial">
+          <p>"LearnSphere helped me land my first developer job. The projects were practical and engaging!"</p>
+          <div class="student">— Priya, Web Developer</div>
+        </div>
+        <div class="testimonial">
+          <p>"The Data Science course was comprehensive. I now feel confident analyzing datasets at work."</p>
+          <div class="student">— Arjun, Data Analyst</div>
+        </div>
+        <div class="testimonial">
+          <p>"Affordable and flexible. I could learn at my own pace while balancing my job."</p>
+          <div class="student">— Neha, Marketing Specialist</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © LearnSphere — All rights reserved • Contact: support@learnsphere.com
+  </footer>
+</body>
+</html>
